@@ -43,4 +43,4 @@ py -3.12 lancer.py
 
 ## Licencias
 
-Componentes utilizados: [LICENCES-TIERS.md](LICENCES-TIERS.md).
+Código de DVR Cleaner: [GPL v3](LICENSE). Componentes utilizados: [LICENCES-TIERS.md](LICENCES-TIERS.md).
