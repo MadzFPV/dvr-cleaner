@@ -18,7 +18,7 @@ Probado en Windows 11 con una tarjeta NVIDIA y un chip gráfico Intel. Aún no s
 
 ## Instalar
 
-1. Descarga `DVR Cleaner.zip` en la página «Releases» de este repositorio.
+1. Descarga `DVR-Cleaner.zip` en la página «Releases» de este repositorio.
 2. Descomprime toda la carpeta (no abras nada desde el zip).
 3. Haz doble clic en `DVR Cleaner.bat`.
 

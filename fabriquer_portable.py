@@ -126,6 +126,7 @@ def main():
     copier_ffmpeg()
     (RACINE / "licences" / "LISEZMOI.txt").write_text(NOTICE, encoding="utf-8-sig")
     (RACINE / "LISEZMOI.txt").write_text(LISEZMOI, encoding="utf-8-sig")
+    shutil.copy2(ICI / "LICENSE", RACINE / "LICENSE.txt")
     (RACINE / "DVR Cleaner.bat").write_text(LANCEUR, encoding="ascii")
 
     # démarrage plus rapide ; stripdir retire de ces fichiers le chemin de ce PC
