@@ -1,0 +1,31 @@
+# Tout est exclu, sauf la liste ci-dessous : une vidéo, un réglage ou un journal ne peut pas partir par erreur.
+/*
+!/.gitignore
+!/README.md
+!/README.en.md
+!/README.es.md
+!/LICENCES-TIERS.md
+!/requirements.txt
+!/DVR Cleaner.bat
+!/icone.ico
+!/lancer.py
+!/dvr_cleaner.py
+!/moteur.py
+!/ia.py
+!/materiel.py
+!/commun.py
+!/textes.py
+!/ecran.py
+!/fenetre.py
+!/identite.py
+!/interface.py
+!/composants.py
+!/film.py
+!/plage.py
+!/auto.py
+!/fabriquer_portable.py
+!/web/
+!/langues/
+!/captures/
+__pycache__/
+*.pyc

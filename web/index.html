@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="fr" data-theme="sombre">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>DVR Cleaner</title>
+<meta name="theme-color" content="#0b0612">
+<link rel="icon" href="icone.ico">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="fond" aria-hidden="true"></canvas>
+
+<main id="page">
+  <header>
+    <div class="titres">
+      <h1 id="titre">DVR Cleaner</h1>
+      <p id="sous-titre"></p>
+    </div>
+    <div class="outils">
+      <div class="verre pilule trois glisse" role="radiogroup" data-t-aria="theme.titre" id="themes">
+        <button role="radio" data-theme-choisi="auto" data-t-aide="theme.auto_aide">
+          <svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="6.5"/><path d="M10 3.5a6.5 6.5 0 0 1 0 13z" class="plein"/></svg></button>
+        <button role="radio" data-theme-choisi="clair" data-t-aide="theme.clair">
+          <svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="3.4"/><path d="M10 2.2v1.6M10 16.2v1.6M2.2 10h1.6M16.2 10h1.6M4.5 4.5l1.1 1.1M14.4 14.4l1.1 1.1M4.5 15.5l1.1-1.1M14.4 5.6l1.1-1.1"/></svg></button>
+        <button role="radio" data-theme-choisi="sombre" data-t-aide="theme.sombre">
+          <svg viewBox="0 0 20 20"><path d="M16.2 12A6.8 6.8 0 0 1 8 3.8a6.6 6.6 0 1 0 8.2 8.2z"/></svg></button>
+      </div>
+      <button class="verre pilule" id="b-ajouter">
+        <svg viewBox="0 0 20 20"><path d="M10 4v12M4 10h12"/></svg><span data-t="principal.ajouter"></span></button>
+      <button class="verre pilule" id="b-reglages" aria-expanded="false" aria-controls="tiroir">
+        <svg viewBox="0 0 20 20"><path d="M3 6h7M15 6h2M3 14h2M10 14h7"/><circle cx="12.5" cy="6" r="2.2"/><circle cx="7.5" cy="14" r="2.2"/></svg><span data-t="reglages.titre"></span></button>
+    </div>
+  </header>
+
+  <nav id="bandeau" data-t-aria="principal.videos" hidden></nav>
+
+  <section id="scene">
+    <button id="depot" class="verre">
+      <svg class="grand" viewBox="0 0 64 64"><rect x="6" y="13" width="52" height="38" rx="10"/><path d="M32 13v38" class="fin"/><path d="M13 23h11M12 31h8M14 39h11" class="fin"/><path d="M37 43l7-10 8 10"/><circle cx="48" cy="24" r="2.6"/></svg>
+      <strong id="d-titre"></strong>
+      <span id="d-aide"></span>
+    </button>
+    <figure id="vue" tabindex="0" role="slider" data-t-aria="principal.comparer" aria-valuemin="0" aria-valuemax="100" hidden>
+      <img id="apres" alt="" draggable="false">
+      <img id="avant" alt="" draggable="false">
+      <span class="etiquette" id="e-avant" data-t="principal.avant"></span>
+      <span class="etiquette" id="e-apres" data-t="principal.apres"></span>
+      <i id="trait"><b><svg viewBox="0 0 20 20"><path d="M7.5 6.5L4 10l3.5 3.5M12.5 6.5L16 10l-3.5 3.5"/></svg></b></i>
+    </figure>
+    <p id="attente" hidden></p>
+  </section>
+
+  <div id="ligne-temps" hidden>
+    <div id="frise">
+      <div id="garde" aria-hidden="true"></div>
+      <button class="poignee" id="p-debut" role="slider" aria-valuemin="0" data-t-aria="coupe.poignee_debut"></button>
+      <button class="poignee" id="p-fin" role="slider" aria-valuemin="0" data-t-aria="coupe.poignee_fin"></button>
+      <input type="range" id="temps" min="0" max="1" step="0.1" data-t-aria="principal.moment">
+    </div>
+    <output id="horloge"></output>
+  </div>
+  <div id="coupe" aria-live="polite" hidden><span id="c-note"></span><button class="pilule simple" id="b-tout" data-t="coupe.tout"></button></div>
+
+  <div id="sortie" hidden><span data-t="sortie.vers"></span> <bdi id="s-dossier"></bdi>
+    <button class="lien" id="b-sortie" data-t="sortie.changer"></button><button class="lien" id="b-origine" data-t="sortie.origine"></button></div>
+
+  <footer class="verre" id="dock">
+    <div id="profils" class="segments glisse" role="radiogroup" data-t-aria="rendu.titre"></div>
+    <div class="etat" aria-live="polite"><strong id="etat"></strong><span id="detail"></span></div>
+    <button id="b-go" class="principal"></button>
+    <div id="barre" hidden><i></i></div>
+  </footer>
+</main>
+
+<aside id="tiroir" class="verre dense" data-t-aria="reglages.titre" inert>
+  <div class="tete"><h2 data-t="reglages.titre"></h2>
+    <button class="rond" id="b-fermer" data-t-aide="reglages.fermer"><svg viewBox="0 0 20 20"><path d="M5.5 5.5l9 9M14.5 5.5l-9 9"/></svg></button></div>
+  <div class="defile" id="defile">
+    <section><h3 data-t="reglages.image"></h3><div class="groupe" id="g-image"></div></section>
+    <section><h3 data-t="reglages.cadrage"></h3><div class="groupe" id="g-cadrage"></div></section>
+    <section><h3 data-t="reglages.sortie"></h3><div class="groupe" id="g-sortie"></div></section>
+    <section><h3 data-t="ia.titre"></h3><div class="groupe" id="g-ia"></div><p class="note" id="info-ia"></p></section>
+    <section><h3 data-t="pc.titre"></h3><p class="note" id="info-pc"></p><div class="groupe" id="g-pc"></div>
+      <button class="pilule simple" id="b-analyse"></button></section>
+    <section><h3 data-t="reglages.apparence"></h3><div class="groupe" id="g-look"></div></section>
+  </div>
+</aside>
+
+<div id="bulle" class="verre" aria-hidden="true"></div>
+
+<div id="accueil" role="dialog" aria-modal="true" aria-labelledby="a-titre" hidden>
+  <div class="verre dense carte">
+    <svg class="grand" viewBox="0 0 64 64"><rect x="6" y="13" width="52" height="38" rx="10"/><path d="M32 13v38" class="fin"/><path d="M13 23h11M12 31h8M14 39h11" class="fin"/><path d="M37 43l7-10 8 10"/><circle cx="48" cy="24" r="2.6"/></svg>
+    <h2 id="a-titre"></h2>
+    <p id="a-phrase"></p>
+    <div id="a-barre"><i></i></div>
+    <p id="a-etape" aria-live="polite"></p>
+    <div class="boutons" id="a-boutons"></div>
+  </div>
+</div>
+
+<div id="erreur" class="verre dense" role="alert" hidden><p></p><button class="pilule simple" data-t="action.ok"></button></div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
