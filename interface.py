@@ -1,4 +1,4 @@
-"""Fenêtre de DVR Cleaner : l'essentiel à l'écran, le reste dans « Réglages avancés »."""
+"""Fenêtre de DVRnish : l'essentiel à l'écran, le reste dans « Réglages avancés »."""
 from __future__ import annotations
 
 import ctypes
@@ -180,9 +180,9 @@ class Vue(ui.Dessin):
 
 class Fenetre(tk.Tk):
     def __init__(self, videos=(), theme=None, echelle=None, analyse=True):
-        super().__init__(className="DVR Cleaner")
+        super().__init__(className="DVRnish")
         self.withdraw()
-        self.title("DVR Cleaner")
+        self.title("DVRnish")
         ui.ECH[0] = echelle or self.winfo_fpixels("1i") / 96
         self.sombre, self.ecran, self.etroit = None, None, None
         self.look = commun.lire_apparence()
@@ -292,7 +292,7 @@ class Fenetre(tk.Tk):
         self.b_ajouter = Bouton(haut, t("principal.ajouter"), self.parcourir)
         self.b_ajouter.pack(side="right")
         self.b_retirer = Bouton(haut, t("principal.retirer"), self._retirer)
-        self.titre = Ligne(haut, "DVR Cleaner", 22, True)
+        self.titre = Ligne(haut, "DVRnish", 22, True)
         self.titre.pack(fill="x")
         self.sous_titre = Ligne(haut, t("app.accroche"), 13, couleur="doux")
         self.sous_titre.pack(fill="x")
@@ -699,7 +699,7 @@ class Fenetre(tk.Tk):
             self._montrer(premier)
             self._etudier()
         if erreurs:
-            messagebox.showerror("DVR Cleaner", "\n\n".join(erreurs))
+            messagebox.showerror("DVRnish", "\n\n".join(erreurs))
 
     def _etudier(self):
         """Étudie les nouvelles vidéos l'une après l'autre, sans gêner un nettoyage ni l'analyse du PC."""
@@ -754,7 +754,7 @@ class Fenetre(tk.Tk):
             self.b_retirer.pack(side="right", padx=(0, px(8)), after=self.b_ajouter)
             self.b_retirer.activer(not self.en_cours)
         else:
-            self.titre.ecrire("DVR Cleaner")
+            self.titre.ecrire("DVRnish")
             self.sous_titre.ecrire(t("app.accroche"))
             self.ligne_temps.pack_forget()
             self.ligne_coupe.pack_forget()
@@ -891,7 +891,7 @@ class Fenetre(tk.Tk):
             subprocess.Popen(["explorer", "/select,", self.dernier])
             return
         if self.look["sortie"] and not moteur.peut_ecrire(self.look["sortie"]):
-            messagebox.showerror("DVR Cleaner", t("erreur.dossier", dossier=self.look["sortie"]))
+            messagebox.showerror("DVRnish", t("erreur.dossier", dossier=self.look["sortie"]))
             return
         self.r, self.lance, self.bilan = self.reglages(), time.time(), False
         self._memoriser()
@@ -970,7 +970,7 @@ class Fenetre(tk.Tk):
         self._prevoir(0)  # la vidéo, l'instant ou un réglage a pu changer entre-temps
         self._etudier()
         if erreurs:
-            messagebox.showerror("DVR Cleaner", "\n\n".join(erreurs))
+            messagebox.showerror("DVRnish", "\n\n".join(erreurs))
 
     # --- messages des autres fils ---
     def _relever(self):
@@ -1015,7 +1015,7 @@ class Fenetre(tk.Tk):
 
     def fermer(self):
         if self.en_cours:
-            if messagebox.askyesno("DVR Cleaner", t("etat.quitter")):
+            if messagebox.askyesno("DVRnish", t("etat.quitter")):
                 self.arret.set()
                 self.after(100, self._attendre_fin)
             return

@@ -1,4 +1,4 @@
-"""Fabrique le dossier portable « DVR Cleaner » et son zip (Windows 10/11 64 bits).
+"""Fabrique le dossier portable « DVRnish » et son zip (Windows 10/11 64 bits).
 
     py -3 fabriquer_portable.py                    dossier et zip dans portable\\
     py -3 fabriquer_portable.py "<dossier neuf>"   dossier seul, sans zip
@@ -16,7 +16,7 @@ from pathlib import Path
 
 ICI = Path(__file__).parent
 SORTIE = ICI / "portable"
-RACINE = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else SORTIE / "DVR Cleaner"
+RACINE = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else SORTIE / "DVRnish"
 CODE = ("lancer.py", "dvr_cleaner.py", "moteur.py", "ia.py", "materiel.py", "commun.py", "textes.py", "ecran.py",
         "fenetre.py", "identite.py", "interface.py", "composants.py", "film.py", "plage.py", "auto.py", "icone.ico")
 PAQUETS = ("numpy", "numpy.libs", "cv2", "numba", "llvmlite", "llvmlite.libs", "PIL")
@@ -29,16 +29,16 @@ rem Double-clic pour ouvrir, ou depose des videos sur ce fichier.
 start "" "%~dp0python\\pythonw.exe" "%~dp0app\\lancer.py" %*
 """
 
-LISEZMOI = """DVR Cleaner (Windows 10/11, 64 bits)
-====================================
+LISEZMOI = """DVRnish (Windows 10/11, 64 bits)
+================================
 
 Nettoie les enregistrements FPV analogiques : bruit, taches de couleur, parasites.
 
 1. Décompresse tout le dossier, par exemple sur le Bureau (ne lance rien depuis le zip).
-2. Double-clique sur « DVR Cleaner.bat ».
+2. Double-clique sur « DVRnish.bat ».
 3. Ajoute tes vidéos, compare avant/après, puis clique sur « Nettoyer ».
    Le résultat est créé à côté de la vidéo d'origine, qui n'est jamais modifiée.
-   Si ce dossier est protégé (carte SD verrouillée), il va dans Vidéos\\DVR Cleaner.
+   Si ce dossier est protégé (carte SD verrouillée), il va dans Vidéos\\DVRnish.
 
 Au premier lancement, compte jusqu'à une minute avant le premier aperçu.
 Windows peut afficher un avertissement, car l'outil n'est pas signé.
@@ -55,7 +55,7 @@ Pour désinstaller, supprime le dossier.
 Licences des composants embarqués : dossier « licences ».
 """
 
-NOTICE = """Composants embarqués dans DVR Cleaner
+NOTICE = """Composants embarqués dans DVRnish
 =====================================
 
 Python : licence PSF (python.txt)
@@ -127,7 +127,7 @@ def main():
     (RACINE / "licences" / "LISEZMOI.txt").write_text(NOTICE, encoding="utf-8-sig")
     (RACINE / "LISEZMOI.txt").write_text(LISEZMOI, encoding="utf-8-sig")
     shutil.copy2(ICI / "LICENSE", RACINE / "LICENSE.txt")
-    (RACINE / "DVR Cleaner.bat").write_text(LANCEUR, encoding="ascii")
+    (RACINE / "DVRnish.bat").write_text(LANCEUR, encoding="ascii")
 
     # démarrage plus rapide ; stripdir retire de ces fichiers le chemin de ce PC
     compileall.compile_dir(py / "Lib", quiet=2, workers=0, stripdir=str(RACINE),
@@ -136,7 +136,7 @@ def main():
     fichiers = [f for f in RACINE.rglob("*") if f.is_file()]
     if len(sys.argv) > 1:
         return print(f"{len(fichiers)} fichiers, {sum(f.stat().st_size for f in fichiers) / 1e6:.0f} Mo : {RACINE}")
-    archive = SORTIE / "DVR Cleaner.zip"
+    archive = SORTIE / "DVRnish.zip"
     with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED, compresslevel=6) as z:
         for f in fichiers:
             z.write(f, f.relative_to(SORTIE))

@@ -1,4 +1,4 @@
-// Écran de DVR Cleaner : affiche l'état envoyé par ecran.py et lui renvoie les actions.
+// Écran de DVRnish : affiche l'état envoyé par ecran.py et lui renvoie les actions.
 import { creerFond } from "./fond.js";
 
 const $ = (id) => document.getElementById(id);
@@ -176,7 +176,7 @@ async function afficher(e) {
   themer();
   animer();
   const v = e.videos[e.courante], occupe = !!e.travail;
-  texte("titre", v ? v.nom : "DVR Cleaner");
+  texte("titre", v ? v.nom : "DVRnish");
   texte("sous-titre", v ? `${e.videos.length > 1 ? `${t("principal.rang", { i: e.courante + 1, n: e.videos.length })} · ` : ""}${v.temps} · ${v.taille}` : t("app.accroche"));
   $("depot").hidden = !!v;
   texte("d-titre", t(e.depot ? "principal.depose" : "principal.choisis"));

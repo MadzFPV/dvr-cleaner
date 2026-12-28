@@ -5,7 +5,8 @@ image on recale donc ses voisines dessus (flux optique), puis on fusionne :
   - luminance : moyenne pondérée, chaque voisine ne compte que là où elle colle ;
   - couleur   : médiane, qui élimine taches et traînées arc-en-ciel ;
   - noirs     : la couleur y est refaite en basse résolution sur plus d'images ;
-  - parasites : une zone abîmée sur une seule image est reprise des voisines.
+  - parasites : une zone abîmée sur une seule image, ou une barre de bruit, est reprise des voisines ;
+  - vagues    : une teinte qui ondule d'une image à l'autre est ramenée à celle du consensus.
 Viennent ensuite un lissage qui respecte les contours, l'agrandissement et une
 netteté bridée pour ne pas créer de halos.
 """
@@ -652,6 +653,19 @@ def _mouchetures(y):
     return ((clair | noir) > 0) & paquet, float(paquet.mean())
 
 
+def _remous(y, lisse):
+    """Force du grain fin, en carte réduite : les barres de bruit y ressortent."""
+    h, w = y.shape
+    return cv2.blur(cv2.resize(cv2.absdiff(y, lisse).astype(np.float32), (w // 16, h // 4), interpolation=cv2.INTER_AREA), (5, 3))
+
+
+def _teinte(y, u, v):
+    """Teinte locale, au huitième de la taille et étalée en largeur : les vagues de couleur y ressortent."""
+    h, w = y.shape
+    y, u, v = (cv2.resize(p, (w // 2, h // 2), interpolation=cv2.INTER_AREA) for p in (y, u, v))
+    return y, cv2.blur(u, (5, 3)), cv2.blur(v, (5, 3))
+
+
 def _extremes(y, taille, marge):
     """Plus petite et plus grande valeur autour de chaque pixel, écartées de `marge`."""
     noyau = np.ones(taille, np.uint8)
@@ -665,15 +679,17 @@ def _pour_flux(y):
 
 class Image:
     """Une image source et ses versions préparées, partagées entre threads."""
-    __slots__ = ("y", "u", "v", "doux", "flou8", "suiv", "prec", "petit", "psuiv", "pprec", "vif", "bleue", "taches", "abime", "serre", "large")
+    __slots__ = ("y", "u", "v", "doux", "flou8", "suiv", "prec", "petit", "psuiv", "pprec", "vif", "bleue", "taches", "abime", "serre", "large", "remous", "bas")
 
     def __init__(self, yuv):
         self.taches, self.abime = _mouchetures(yuv[0])
+        lisse = cv2.medianBlur(yuv[0], 3)
+        self.remous = _remous(yuv[0], lisse)
         self.y, self.u, self.v = (p.astype(np.float32) for p in yuv)
         self.doux = cv2.GaussianBlur(self.y, (0, 0), 1.3)
         # extrêmes autour de chaque pixel, de près et de loin, pour reconnaître les points isolés
         self.serre = _extremes(yuv[0], (3, 5), 15)
-        self.large = _extremes(cv2.medianBlur(yuv[0], 3), (9, 13), 20)
+        self.large = _extremes(lisse, (9, 13), 20)
         self.flou8 = _pour_flux(self.y)
         self.suiv = self.prec = None  # flux vers l'image suivante / précédente
         self.reduire()
@@ -683,6 +699,7 @@ class Image:
         h, w = self.y.shape
         self.petit = tuple(cv2.resize(p, (w // 4, h // 4), interpolation=cv2.INTER_AREA)
                            for p in (self.y, self.u, self.v))
+        self.bas = _teinte(*self.petit)
         # intensité moyenne de la couleur : presque nulle quand le récepteur a perdu la couleur
         _, u, v = self.petit
         self.vif = float((cv2.absdiff(u, 128) + cv2.absdiff(v, 128)).mean())
@@ -821,6 +838,8 @@ def _reparer(images, i):
     r.u = c.u + mc * ((qa * rm(avant.u, p0) + qb * rm(apres.u, p1)) / (qa + qb) - c.u)
     r.v = c.v + mc * ((qa * rm(avant.v, p0) + qb * rm(apres.v, p1)) / (qa + qb) - c.v)
     r.taches, r.abime = _mouchetures(np.clip(r.y, 0, 255).astype(np.uint8))
+    y8 = np.clip(r.y, 0, 255).astype(np.uint8)
+    r.remous = _remous(y8, cv2.medianBlur(y8, 3))
     r.doux = cv2.GaussianBlur(r.y, (0, 0), 1.3)
     r.flou8 = _pour_flux(r.y)
     r.prec, r.suiv = _flux(r, images[i - 1]), _flux(r, images[i + 1])
@@ -877,7 +896,7 @@ def _croire(p, abime, oy, taches, flux, y, x):
                     n += 1
         if n > 5:
             d = s / np.float32(25 * n)
-            return np.exp(-d * d) * np.float32(1 - 0.09 * sales)
+            return np.exp(-d * d) * np.float32(1 - 0.11 * sales)
     return np.float32(0.05)
 
 
@@ -916,18 +935,55 @@ def _refaire(y, u, v, points, bave, dy, dc, voisines, sy, su, sv):
             sv[a, b] += dc[a, b] * (t / n - v[a, b])
 
 
+def _barres(images, i, c: Image):
+    """Barres de bruit de cette image et de ses quatre voisines : {indice: masque en pleine taille}. Vide si celle-ci n'en a pas.
+
+    Une barre est un grain bien plus fort qu'au même endroit sur les autres images, étalé sur la largeur. Un feuillage
+    ou un grillage, présent aussi à côté, n'en est pas une.
+    """
+    a, b = max(0, i - 3), min(len(images), i + 4)
+    tous = [c.remous if k == i else images[k].remous for k in range(a, b)]
+    if len(tous) < 4 or c.remous.max() < 5:
+        return {}
+    normal = 2 * np.median([cv2.dilate(x, np.ones((5, 3), np.uint8)) for x in tous], axis=0) + 2.5
+    masques = {}
+    for k in sorted(range(max(a, i - 2), min(b, i + 3)), key=lambda k: k != i):
+        m = (tous[k - a] > normal).astype(np.float32)
+        # sur les lignes touchées, le seuil baisse : le milieu ou les bouts d'une barre sont souvent plus pâles
+        m = (tous[k - a] > 0.75 * normal) * (cv2.blur(m.mean(1)[:, None], (1, 5)) > 0.10).astype(np.float32)
+        if k == i and not 0 < m.mean() < 0.5:  # au-delà, c'est toute l'image qui est perdue
+            return {}
+        m = cv2.dilate(m, np.ones((5, 3), np.uint8))
+        masques[k] = cv2.resize(m, c.y.shape[::-1], interpolation=cv2.INTER_NEAREST).astype(np.uint8) * 255
+    return masques
+
+
+def _flux_sain(f, barre):
+    """Remplace le mouvement mesuré dans la barre, faussé par le bruit, par celui de ses alentours."""
+    h, w = barre.shape
+    sain = cv2.resize((barre == 0).astype(np.float32), (w // 8, h // 8), interpolation=cv2.INTER_AREA)
+    petit = cv2.resize(f, (w // 8, h // 8), interpolation=cv2.INTER_AREA) * sain[..., None]
+    k = (31, 21)
+    flou = cv2.blur(petit, k) / (cv2.blur(sain, k) + 1e-3)[..., None]
+    return np.where(barre[..., None] > 0, cv2.resize(flou, (w, h), interpolation=cv2.INTER_LINEAR), f)
+
+
 def _demoucheter(images, i, c: Image):
     """Refait les pixels noirs ou blancs semés par un décrochage, d'après les voisines et leur entourage.
 
     Garde ce qui ressemble à un vrai détail : texte incrusté (immobile), lumière ou branche (présente aussi
     à peu près au même endroit sur une voisine).
     """
-    if np.count_nonzero(c.taches) < 40:
+    barres = _barres(images, i, c)
+    barre = barres.get(i)
+    if barre is None and np.count_nonzero(c.taches) < 40:
         return c
     y8 = np.clip(c.y, 0, 255).astype(np.uint8)
     points = c.taches.astype(np.uint8) * 255  # 0 ou 255, comme inRange
     for o in (images[i - 1], images[i + 1]):
         points = cv2.bitwise_and(points, cv2.bitwise_not(cv2.inRange(y8, *o.large)))
+    if barre is not None:
+        points |= barre
     if cv2.countNonZero(points) < 40:
         return c
     # texte incrusté : retrouvé, à un ou deux pixels près, sur les images proches
@@ -940,6 +996,9 @@ def _demoucheter(images, i, c: Image):
     m = max(3, w // 60)
     texte = cv2.compare(cv2.blur((vus > 1).astype(np.uint8) * 255, (2 * m + 1, m | 1)), 38, cv2.CMP_GT)
     points[cv2.dilate(texte, np.ones((m | 1, 2 * m + 1), np.uint8)) > 0] = 0
+    if barre is not None:  # dans une barre tout est à refaire, sauf un texte bien établi
+        barre[cv2.dilate((vus > 3).astype(np.uint8), np.ones((3, 3), np.uint8)) > 0] = 0
+        points |= barre
     if cv2.countNonZero(points) < 40:
         return c
     points = cv2.dilate(points, np.ones((3, 5), np.uint8))
@@ -948,12 +1007,20 @@ def _demoucheter(images, i, c: Image):
     bave = cv2.compare(bave, 76, cv2.CMP_GT)
     dy, dc = (cv2.GaussianBlur(x.astype(np.float32) / 255, (k, k), 0) for x, k in ((points, 3), (bave, 5)))
     r = Image.__new__(Image)
-    for nom in ("suiv", "prec", "psuiv", "pprec", "taches", "abime"):
+    for nom in ("suiv", "prec", "psuiv", "pprec", "taches", "abime", "remous"):
         setattr(r, nom, getattr(c, nom))
     r.y, r.u, r.v = c.y.copy(), c.u.copy(), c.v.copy()
-    a, b = images[i - 1], images[i + 1]
+    voisines = [(i - 1, c.prec), (i + 1, c.suiv)]
+    if barre is not None:
+        r.prec, r.suiv = _flux_sain(c.prec, barre), _flux_sain(c.suiv, barre)
+        voisines = [(i - 1, r.prec), (i + 1, r.suiv)]
+        if 1 < i < len(images) - 2:  # la barre a pu toucher une voisine au même endroit : en prendre deux de plus
+            g = _grille(h, w)
+            for (_, f), pas, loin in zip(voisines[:], (images[i - 1].prec, images[i + 1].suiv), (i - 2, i + 2)):
+                voisines.append((loin, f + cv2.remap(pas, g + f, None, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)))
+    sales = [images[k].taches | (barres[k] > 0) if k in barres else images[k].taches for k, _ in voisines]
     _refaire(c.y, c.u, c.v, points, bave, dy, dc,
-             ((a.y, a.u, a.v, a.taches, c.prec), (b.y, b.u, b.v, b.taches, c.suiv)), r.y, r.u, r.v)
+             tuple((images[k].y, images[k].u, images[k].v, s, f) for (k, f), s in zip(voisines, sales)), r.y, r.u, r.v)
     r.doux = cv2.GaussianBlur(r.y, (0, 0), 1.3)
     r.flou8 = c.flou8
     liens = r.psuiv, r.pprec
@@ -1007,7 +1074,8 @@ def _recolorer(images, i, c: Image, grises):
     r.taches, r.abime = c.taches, c.abime
     H, W = c.u.shape
     r.u, r.v = (128 + dose * cv2.resize(x, (W, H), interpolation=cv2.INTER_LINEAR) for x in (su, sv))
-    r.petit, r.vif, r.bleue = (y0, 128 + dose * su, 128 + dose * sv), c.vif, False
+    r.petit, r.vif, r.bleue, r.remous = (y0, 128 + dose * su, 128 + dose * sv), c.vif, False, c.remous
+    r.bas = _teinte(*r.petit)
     return r
 
 
@@ -1076,6 +1144,84 @@ def _couleur_sombre(images, i, c: Image, u, v, r: Reglages, grises):
     return u + ombre * (su - u), v + ombre * (sv - v)
 
 
+@njit(cache=True, nogil=True, fastmath=True)
+def _consensus(us, vs, poids, su, sv):
+    """Teinte la plus crédible en chaque point : médiane pondérée dans le temps, tirée vers le gris si rien ne concorde.
+
+    Une vague fait varier la teinte de haut en bas plus que la scène ne le fait sur les autres images : elle compte moins.
+    """
+    f = np.float32
+    n, h, w = us.shape
+    pente, q = np.empty(n, f), np.empty(n, f)
+    for i in range(h):
+        a, b = max(i - 2, 0), min(i + 2, h - 1)
+        for j in range(w):
+            for k in range(n):
+                pente[k] = abs(us[k, b, j] - us[k, a, j]) + abs(vs[k, b, j] - vs[k, a, j])
+            calme = np.sort(pente)[n // 4]
+            total = f(0)
+            for k in range(n):
+                d = max(pente[k] - calme - f(2), f(0)) / f(6)
+                q[k] = poids[k, i, j] / (f(1) + d * d)
+                total += q[k]
+            for p, s in ((us, su), (vs, sv)):
+                ordre, cumul = np.argsort(p[:, i, j]), f(0)
+                for k in ordre:
+                    cumul += q[k]
+                    if f(2) * cumul >= total:
+                        s[i, j] = p[k, i, j]
+                        break
+            mu, mv = su[i, j] - f(128), sv[i, j] - f(128)
+            var = carres = f(0)
+            for k in range(n):
+                var += q[k] * ((us[k, i, j] - su[i, j]) ** 2 + (vs[k, i, j] - sv[i, j]) ** 2)
+                carres += q[k] * q[k]
+            doute = var / total * carres / (total * total)  # variance de la moyenne
+            force = mu * mu + mv * mv
+            garde = force / (force + doute + f(0.01))
+            su[i, j], sv[i, j] = f(128) + garde * mu, f(128) + garde * mv
+
+
+def _sans_vagues(images, i, c: Image, u, v, r: Reglages, grises):
+    """Enlève les vagues arc-en-ciel : seule la teinte étalée est corrigée, les détails de couleur restent en place."""
+    H, W = u.shape
+    y0 = c.bas[0]
+    h, w = y0.shape
+    g = _grille(h, w)
+    _, u0, v0 = _teinte(c.petit[0], *(cv2.resize(p, c.petit[0].shape[::-1], interpolation=cv2.INTER_AREA) for p in (u, v)))
+    us, vs, poids = [u0], [v0], [np.ones((h, w), np.float32)]
+    for sens, cote in ((-1, "pprec"), (1, "psuiv")):
+        f = None
+        for k in range(1, len(images)):
+            j = i + sens * k
+            if not 0 <= j < len(images):
+                break
+            pas = cv2.resize(getattr(images[j - sens] if k > 1 else c, cote), (w, h), interpolation=cv2.INTER_AREA) * 0.5
+            f = pas if f is None else f + cv2.remap(pas, g + f, None, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+            if grises[j]:
+                continue
+            yo, uo, vo = (cv2.remap(x, g + f, None, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+                          for x in images[j].bas)
+            us.append(uo)
+            vs.append(vo)
+            poids.append(np.exp(-(cv2.blur(cv2.absdiff(yo, y0), (3, 3)) / 12) ** 2))
+    if len(us) < 4:
+        return u, v
+    poids = np.stack(poids)
+    su, sv = np.empty((h, w), np.float32), np.empty((h, w), np.float32)
+    _consensus(np.stack(us), np.stack(vs), poids, su, sv)
+    du, dv = su - u0, sv - v0
+    ecart = np.sqrt(du * du + dv * dv)
+    # rien sous un petit écart, ni là où trop peu de voisines montrent la même chose
+    dose = min(1.0, r.couleur / 50) * np.clip((ecart - 1.5) / 3, 0, 1) * np.clip((poids.sum(0) - 1.5) / 2, 0, 1)
+    dose = cv2.blur(dose, (5, 3))
+    teinte = np.sqrt((u0 - 128) ** 2 + (v0 - 128) ** 2) + 2
+    du, dv, teinte = (cv2.resize(p, (W, H), interpolation=cv2.INTER_LINEAR) for p in (dose * du, dose * dv, teinte))
+    # un reflet gris sur un objet coloré n'a pas la teinte à corriger : il prendrait la couleur opposée
+    part = np.minimum((np.sqrt((u - 128) ** 2 + (v - 128) ** 2) + 2) / teinte, 1)
+    return u + part * du, v + part * dv
+
+
 def nettoyer(images: list[Image], i: int, r: Reglages):
     """Nettoie images[i] à l'aide de ses voisines. Renvoie (y, u, v) float32."""
     c = images[i]
@@ -1138,6 +1284,8 @@ def nettoyer(images: list[Image], i: int, r: Reglages):
         u, v = _resserrer(u, 1.5 * s), _resserrer(v, 1.5 * s)
     if r.sombre > 0:
         u, v = _couleur_sombre(images, i, c, u, v, r, grises)
+    if r.couleur > 0:
+        u, v = _sans_vagues(images, i, c, u, v, r, grises)
     if r.saturation != 100:
         k = r.saturation / 100
         u, v = 128 + (u - 128) * k, 128 + (v - 128) * k
@@ -1244,16 +1392,20 @@ def prechauffer():
     with _chauffe:
         if not _chaud:
             gris = np.random.default_rng(0).integers(20, 60, (120, 160), np.uint8)
-            images = [Image((gris, gris[::2, ::2], gris[::2, ::2])) for _ in range(3)]
+            images = [Image((gris, gris[::2, ::2], gris[::2, ::2])) for _ in range(5)]
             for a, b in zip(images, images[1:]):
                 lier(a, b)
-            nettoyer(images, 1, Reglages(rayon=1))
+            nettoyer(images, 2, Reglages(rayon=1))
             abimee = gris.copy()
             abimee[40:80:3, ::3], abimee[41:80:3, 1::3] = 255, 0
-            images[1] = Image((abimee, gris[::2, ::2], gris[::2, ::2]))
-            lier(images[0], images[1])
+            images[2] = Image((abimee, gris[::2, ::2], gris[::2, ::2]))
             lier(images[1], images[2])
-            _demoucheter(images, 1, images[1])
+            lier(images[2], images[3])
+            # avec une barre et quatre voisines, puis sans barre et deux voisines : deux compilations
+            assert _barres(images, 2, images[2])
+            _demoucheter(images, 2, images[2])
+            images[2].remous = images[1].remous
+            _demoucheter(images, 2, images[2])
             _chaud = True
 
 
@@ -1611,7 +1763,7 @@ def nom_sortie(source, dossier=None):
     if not peut_ecrire(d):  # carte SD verrouillée, dossier protégé
         if dossier:  # choisi par la personne : ne pas enregistrer ailleurs sans le dire
             raise Erreur("erreur.dossier", dossier=dossier)
-        d = Path.home() / "Videos" / "DVR Cleaner"
+        d = Path.home() / "Videos" / "DVRnish"
         d.mkdir(parents=True, exist_ok=True)
     n, c = 1, d / f"{s.stem}_clean.mp4"
     while c.exists():

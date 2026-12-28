@@ -1,4 +1,4 @@
-# DVR Cleaner
+# DVRnish
 
 [Français](README.md) · English · [Español](README.es.md)
 
@@ -10,7 +10,7 @@
 - Three looks: Light, Balanced, Extra smooth. "Auto" picks one from the noise in each video. Everything else is under "Advanced settings".
 - Parts with no signal at the start and end are removed for you, and two handles let you choose what to keep.
 - On first launch, the tool measures your PC and picks the fastest settings.
-- Your original video is never changed: the result is saved next to it, in the folder you choose, or in `Videos\DVR Cleaner` if the folder is protected.
+- Your original video is never changed: the result is saved next to it, in the folder you choose, or in `Videos\DVRnish` if the folder is protected.
 - Everything stays on your PC: the tool sends no video and no data.
 - French, English, Spanish. Light, dark or automatic theme.
 
@@ -18,13 +18,13 @@ Tried on Windows 11 with an NVIDIA card and an Intel integrated GPU. Not yet tri
 
 ## Install
 
-1. Download `DVR-Cleaner.zip` from this repository's "Releases" page.
+1. Download `DVRnish.zip` from this repository's "Releases" page.
 2. Extract the whole folder (don't run anything from inside the zip).
-3. Double-click `DVR Cleaner.bat`.
+3. Double-click `DVRnish.bat`.
 
 **Windows warning.** The tool isn't signed, so Windows may show "Windows protected your PC". If you got the zip from this repository, click "More info", then "Run anyway".
 
-From the first launch, a `DVR Cleaner` shortcut that opens without a black window appears in the folder. To uninstall, delete the folder.
+From the first launch, a `DVRnish` shortcut that opens without a black window appears in the folder. To uninstall, delete the folder.
 
 ## Report a problem
 
@@ -43,4 +43,4 @@ py -3.12 lancer.py
 
 ## Licences
 
-DVR Cleaner code: [GPL v3](LICENSE). Components used: [LICENCES-TIERS.md](LICENCES-TIERS.md).
+DVRnish code: [GPL v3](LICENSE). Components used: [LICENCES-TIERS.md](LICENCES-TIERS.md).

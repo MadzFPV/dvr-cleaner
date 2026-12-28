@@ -144,7 +144,7 @@
  "pc.phrase_defaut": "Réglages standard : ils marchent partout.",
  "accueil.bienvenue": "Bienvenue",
  "accueil.analyse": "Analyse de ton PC",
- "accueil.phrase": "DVR Cleaner se règle pour ton PC.\nUne petite minute, une seule fois.",
+ "accueil.phrase": "DVRnish se règle pour ton PC.\nUne petite minute, une seule fois.",
  "accueil.passer": "Passer",
  "accueil.etape_enc": "Essai de l'enregistrement vidéo…",
  "accueil.etape_ia": "Essai de la carte graphique…",
@@ -156,7 +156,7 @@
  "accueil.change": "Ton PC a changé",
  "accueil.change_phrase": "Le matériel ou un pilote n'est plus le même. Refaire l'analyse prend moins d'une minute.",
  "accueil.plus_tard": "Plus tard",
- "erreur.outil": "{nom} est introuvable. Décompresse de nouveau tout le dossier de DVR Cleaner.",
+ "erreur.outil": "{nom} est introuvable. Décompresse de nouveau tout le dossier de DVRnish.",
  "erreur.illisible": "{nom} est illisible.\nVérifie que la vidéo s'ouvre dans un lecteur, puis recopie-la depuis la carte SD.",
  "erreur.sans_image": "Aucune image lisible dans cette vidéo.\nRecopie-la depuis la carte SD, puis réessaie.",
  "erreur.instant": "Aucune image à cet endroit de la vidéo. Choisis un autre moment.",
@@ -170,5 +170,5 @@
  "avis.ia_impossible": "IA impossible : {cause}.",
  "avis.ia_arretee": "IA arrêtée en route : {cause}. La suite est en agrandissement classique.",
  "avis.abimee": "Vidéo source abîmée : {fait} images lues sur {total} annoncées.",
- "lanceur.echec": "DVR Cleaner n'a pas pu démarrer.\n\nDécompresse de nouveau tout le dossier, puis réessaie.\n\nDétail : {detail}"
+ "lanceur.echec": "DVRnish n'a pas pu démarrer.\n\nDécompresse de nouveau tout le dossier, puis réessaie.\n\nDétail : {detail}"
 }

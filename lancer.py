@@ -1,4 +1,4 @@
-"""Démarre DVR Cleaner et affiche une vraie erreur si quelque chose manque."""
+"""Démarre DVRnish et affiche une vraie erreur si quelque chose manque."""
 import sys
 import traceback
 from pathlib import Path
@@ -20,9 +20,9 @@ def erreur(e):
         from textes import t
         texte = t("lanceur.echec", detail=detail)
     except Exception:  # dossier incomplet
-        texte = f"DVR Cleaner could not start.\n\nExtract the whole folder again, then retry.\n\n{detail}"
+        texte = f"DVRnish could not start.\n\nExtract the whole folder again, then retry.\n\n{detail}"
     import ctypes
-    ctypes.windll.user32.MessageBoxW(None, texte, "DVR Cleaner", 0x10)
+    ctypes.windll.user32.MessageBoxW(None, texte, "DVRnish", 0x10)
 
 if __name__ == "__main__":
     try:

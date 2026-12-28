@@ -1,4 +1,4 @@
-# DVR Cleaner
+# DVRnish
 
 Français · [English](README.en.md) · [Español](README.es.md)
 
@@ -10,7 +10,7 @@ Français · [English](README.en.md) · [Español](README.es.md)
 - Trois rendus : Léger, Équilibré, Très lisse. « Auto » choisit entre les trois selon le bruit de chaque vidéo. Le reste est dans « Réglages avancés ».
 - Les passages sans signal au début et à la fin sont retirés tout seuls, et deux poignées permettent de choisir la partie à garder.
 - Au premier lancement, l'outil mesure ton PC et choisit les réglages les plus rapides.
-- La vidéo d'origine n'est jamais modifiée : le résultat est créé à côté, dans le dossier de ton choix, ou dans `Vidéos\DVR Cleaner` si le dossier est protégé.
+- La vidéo d'origine n'est jamais modifiée : le résultat est créé à côté, dans le dossier de ton choix, ou dans `Vidéos\DVRnish` si le dossier est protégé.
 - Tout se passe sur ton PC : l'outil n'envoie ni vidéo ni donnée.
 - Français, anglais, espagnol. Thème clair, sombre ou automatique.
 
@@ -18,13 +18,13 @@ Essayé sous Windows 11 avec une carte NVIDIA et une puce Intel. Pas encore essa
 
 ## Installer
 
-1. Télécharge `DVR-Cleaner.zip` dans la page « Releases » de ce dépôt.
+1. Télécharge `DVRnish.zip` dans la page « Releases » de ce dépôt.
 2. Décompresse tout le dossier (ne lance rien depuis le zip).
-3. Double-clique sur `DVR Cleaner.bat`.
+3. Double-clique sur `DVRnish.bat`.
 
 **Avertissement de Windows.** L'outil n'est pas signé : Windows peut afficher « Windows a protégé votre ordinateur ». Si tu as bien pris le zip dans ce dépôt, clique sur « Informations complémentaires », puis « Exécuter quand même ».
 
-Dès le premier lancement, un raccourci `DVR Cleaner` sans fenêtre noire apparaît dans le dossier. Pour désinstaller, supprime le dossier.
+Dès le premier lancement, un raccourci `DVRnish` sans fenêtre noire apparaît dans le dossier. Pour désinstaller, supprime le dossier.
 
 ## Signaler un problème
 
@@ -43,4 +43,4 @@ py -3.12 lancer.py
 
 ## Licences
 
-Code de DVR Cleaner : [GPL v3](LICENSE). Composants utilisés : [LICENCES-TIERS.md](LICENCES-TIERS.md).
+Code de DVRnish : [GPL v3](LICENSE). Composants utilisés : [LICENCES-TIERS.md](LICENCES-TIERS.md).

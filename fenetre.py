@@ -109,7 +109,7 @@ def _notre_fenetre(app, serveur, profil, port, pret, garde):
     theme = app.look["theme"]
     sombre = [commun.windows_sombre() if theme == "auto" else theme == "sombre"]
     winforms.BrowserView.BrowserForm.is_dark_theme = lambda _: sombre[0]  # le thème de l'outil, pas celui de Windows
-    f = webview.create_window("DVR Cleaner", serveur.adresse, width=1280, height=860, min_size=(640, 480),
+    f = webview.create_window("DVRnish", serveur.adresse, width=1280, height=860, min_size=(640, 480),
                               background_color="#0b0612" if sombre[0] else "#f6f1f8")
 
     def montree():
@@ -136,7 +136,7 @@ def _notre_fenetre(app, serveur, profil, port, pret, garde):
 
     def fermeture():
         if app.travail and ctypes.windll.user32.MessageBoxW(wintypes.HWND(f.native.Handle.ToInt32()), t("etat.quitter"),
-                                                            "DVR Cleaner", 0x34) != 6:
+                                                            "DVRnish", 0x34) != 6:
             return False
     f.events.shown += montree
     f.events.loaded += chargee

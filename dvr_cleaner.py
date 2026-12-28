@@ -1,4 +1,4 @@
-"""DVR Cleaner : nettoie les enregistrements FPV analogiques.
+"""DVRnish : nettoie les enregistrements FPV analogiques.
 
 Fenêtre :          py dvr_cleaner.py [vidéos...]
 Ligne de commande : py dvr_cleaner.py --cli [--profil lisse] vidéos...

@@ -1,4 +1,4 @@
-/* DVR Cleaner : panneaux de verre sur un fond animé. Rien n'est chargé depuis Internet. */
+/* DVRnish : panneaux de verre sur un fond animé. Rien n'est chargé depuis Internet. */
 /* couleurs déclarées : le navigateur sait alors passer d'un thème à l'autre en fondu */
 @property --nuit { syntax: "<color>"; inherits: true; initial-value: #0b0612; }
 @property --texte { syntax: "<color>"; inherits: true; initial-value: #f6f2fa; }

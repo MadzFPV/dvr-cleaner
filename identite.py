@@ -1,7 +1,7 @@
-"""Identité de DVR Cleaner dans Windows : son icône et son propre groupe dans la barre des tâches.
+"""Identité de DVRnish dans Windows : son icône et son propre groupe dans la barre des tâches.
 
 La fenêtre appartient au navigateur ; sans cela, Windows la rangerait avec lui. Si elle est épinglée,
-c'est bien DVR Cleaner qui se relance.
+c'est bien DVRnish qui se relance.
 """
 from __future__ import annotations
 
@@ -62,7 +62,7 @@ def donner(h):
     ecrire = methode(6, ctypes.POINTER(_Cle), ctypes.POINTER(_Valeur))
     echec = 0
     # l'identité en dernier : Windows lit les autres à ce moment-là
-    for numero, texte in ((2, commande()), (3, f"{ICONE},0"), (4, "DVR Cleaner"), (5, NOM)):
+    for numero, texte in ((2, commande()), (3, f"{ICONE},0"), (4, "DVRnish"), (5, NOM)):
         cle = _Cle(_guid("9F4C2855-9F79-4B39-A8D0-E1D42DE1D5F3"), numero)
         echec |= ecrire(magasin, ctypes.byref(cle), ctypes.byref(_Valeur(31, texte=texte)))
     methode(7)(magasin)
@@ -76,10 +76,10 @@ def _methode(objet, i, *genres):
 
 
 def raccourci():
-    """Crée « DVR Cleaner.lnk » à côté du .bat : même lancement, sans console noire. Refait si le dossier a bougé."""
+    """Crée « DVRnish.lnk » à côté du .bat : même lancement, sans console noire. Refait si le dossier a bougé."""
     ici, lanceur = ICONE.parent, ICONE.with_name("lancer.py")
-    dossier = ici.parent if (ici.parent / "DVR Cleaner.bat").exists() else ici  # version portable : le .bat est au-dessus
-    lien, exe = dossier / "DVR Cleaner.lnk", Path(sys.executable).with_name("pythonw.exe")
+    dossier = ici.parent if (ici.parent / "DVRnish.bat").exists() else ici  # version portable : le .bat est au-dessus
+    lien, exe = dossier / "DVRnish.lnk", Path(sys.executable).with_name("pythonw.exe")
     deja = lien.read_bytes() if lien.exists() else b""
     if not exe.exists() or all(any(str(x).encode(c, "replace") in deja for c in ("mbcs", "utf-16le")) for x in (exe, lanceur)):
         return

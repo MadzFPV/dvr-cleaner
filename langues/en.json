@@ -144,7 +144,7 @@
  "pc.phrase_defaut": "Standard settings: they work everywhere.",
  "accueil.bienvenue": "Welcome",
  "accueil.analyse": "Checking your PC",
- "accueil.phrase": "DVR Cleaner is tuning itself for your PC.\nUnder a minute, just this once.",
+ "accueil.phrase": "DVRnish is tuning itself for your PC.\nUnder a minute, just this once.",
  "accueil.passer": "Skip",
  "accueil.etape_enc": "Testing video encoding…",
  "accueil.etape_ia": "Testing the graphics card…",
@@ -156,7 +156,7 @@
  "accueil.change": "Your PC has changed",
  "accueil.change_phrase": "The hardware or a driver is different. Checking again takes less than a minute.",
  "accueil.plus_tard": "Later",
- "erreur.outil": "{nom} is missing. Please extract the whole DVR Cleaner folder again.",
+ "erreur.outil": "{nom} is missing. Please extract the whole DVRnish folder again.",
  "erreur.illisible": "{nom} can't be read.\nCheck that the video opens in a player, then copy it again from the SD card.",
  "erreur.sans_image": "No readable picture in this video.\nCopy it again from the SD card, then retry.",
  "erreur.instant": "No picture at this point of the video. Pick another moment.",
@@ -170,5 +170,5 @@
  "avis.ia_impossible": "AI not available: {cause}.",
  "avis.ia_arretee": "AI stopped partway: {cause}. The rest uses standard upscaling.",
  "avis.abimee": "Damaged source video: {fait} of {total} expected frames were read.",
- "lanceur.echec": "DVR Cleaner could not start.\n\nExtract the whole folder again, then retry.\n\nDetails: {detail}"
+ "lanceur.echec": "DVRnish could not start.\n\nExtract the whole folder again, then retry.\n\nDetails: {detail}"
 }

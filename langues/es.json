@@ -144,7 +144,7 @@
  "pc.phrase_defaut": "Ajustes estándar: funcionan en cualquier PC.",
  "accueil.bienvenue": "Te damos la bienvenida",
  "accueil.analyse": "Análisis de tu PC",
- "accueil.phrase": "DVR Cleaner se ajusta a tu PC.\nMenos de un minuto y solo una vez.",
+ "accueil.phrase": "DVRnish se ajusta a tu PC.\nMenos de un minuto y solo una vez.",
  "accueil.passer": "Omitir",
  "accueil.etape_enc": "Probando la grabación de vídeo…",
  "accueil.etape_ia": "Probando la tarjeta gráfica…",
@@ -156,7 +156,7 @@
  "accueil.change": "Tu PC ha cambiado",
  "accueil.change_phrase": "El hardware o un controlador ya no es el mismo. Repetir el análisis lleva menos de un minuto.",
  "accueil.plus_tard": "Más tarde",
- "erreur.outil": "Falta {nom}. Vuelve a descomprimir toda la carpeta de DVR Cleaner.",
+ "erreur.outil": "Falta {nom}. Vuelve a descomprimir toda la carpeta de DVRnish.",
  "erreur.illisible": "No se puede leer {nom}.\nComprueba que el vídeo se abre en un reproductor y vuelve a copiarlo desde la tarjeta SD.",
  "erreur.sans_image": "Este vídeo no tiene ninguna imagen legible.\nVuelve a copiarlo desde la tarjeta SD e inténtalo de nuevo.",
  "erreur.instant": "No hay imagen en este punto del vídeo. Elige otro momento.",
@@ -170,5 +170,5 @@
  "avis.ia_impossible": "IA no disponible: {cause}.",
  "avis.ia_arretee": "La IA se detuvo a mitad: {cause}. El resto usa el escalado clásico.",
  "avis.abimee": "Vídeo original dañado: se leyeron {fait} de los {total} fotogramas previstos.",
- "lanceur.echec": "DVR Cleaner no ha podido arrancar.\n\nVuelve a descomprimir toda la carpeta e inténtalo de nuevo.\n\nDetalle: {detail}"
+ "lanceur.echec": "DVRnish no ha podido arrancar.\n\nVuelve a descomprimir toda la carpeta e inténtalo de nuevo.\n\nDetalle: {detail}"
 }
