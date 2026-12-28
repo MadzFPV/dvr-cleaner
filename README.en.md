@@ -4,6 +4,10 @@
 
 **Free and open source.** Cleans up analog FPV recordings (DVR): noise, moiré, colour blotches and glitches. Windows 10 and 11, 64-bit.
 
+[![Presentation video](captures/video.jpg)](https://github.com/MadzFPV/dvrnish/releases/download/v1.1.0/DVRnish-presentation.mp4)
+
+[Presentation video (1 min, 91 MB)](https://github.com/MadzFPV/dvrnish/releases/download/v1.1.0/DVRnish-presentation.mp4). Music: “Beauty Flow” by [Kevin MacLeod](https://incompetech.com), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), shortened.
+
 ![Main screen](captures/principal_sombre.png)
 
 - Before/after preview on your own video.

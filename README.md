@@ -4,6 +4,10 @@ Français · [English](README.en.md) · [Español](README.es.md)
 
 **Gratuit et open source.** Nettoie les enregistrements FPV analogiques (DVR) : bruit, moirage, taches de couleur et parasites. Windows 10 et 11, 64 bits.
 
+[![Vidéo de présentation](captures/video.jpg)](https://github.com/MadzFPV/dvrnish/releases/download/v1.1.0/DVRnish-presentation.mp4)
+
+[Vidéo de présentation (1 min, en anglais, 91 Mo)](https://github.com/MadzFPV/dvrnish/releases/download/v1.1.0/DVRnish-presentation.mp4). Musique : « Beauty Flow », [Kevin MacLeod](https://incompetech.com), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), extrait raccourci.
+
 ![Écran principal](captures/principal_sombre.png)
 
 - Aperçu avant/après sur ta propre vidéo.

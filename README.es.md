@@ -4,6 +4,10 @@
 
 **Gratis y de código abierto.** Limpia las grabaciones FPV analógicas (DVR): ruido, moiré, manchas de color e interferencias. Windows 10 y 11, 64 bits.
 
+[![Vídeo de presentación](captures/video.jpg)](https://github.com/MadzFPV/dvrnish/releases/download/v1.1.0/DVRnish-presentation.mp4)
+
+[Vídeo de presentación (1 min, en inglés, 91 MB)](https://github.com/MadzFPV/dvrnish/releases/download/v1.1.0/DVRnish-presentation.mp4). Música: «Beauty Flow», [Kevin MacLeod](https://incompetech.com), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), fragmento acortado.
+
 ![Pantalla principal](captures/principal_sombre.png)
 
 - Vista previa antes/después con tu propio vídeo.
