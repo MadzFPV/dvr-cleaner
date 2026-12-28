@@ -2,7 +2,7 @@
 
 [Français](README.md) · [English](README.en.md) · Español
 
-Limpia las grabaciones FPV analógicas (DVR): ruido, moiré, manchas de color e interferencias. Windows 10 y 11, 64 bits.
+**Gratis y de código abierto.** Limpia las grabaciones FPV analógicas (DVR): ruido, moiré, manchas de color e interferencias. Windows 10 y 11, 64 bits.
 
 ![Pantalla principal](captures/principal_sombre.png)
 

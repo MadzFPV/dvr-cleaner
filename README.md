@@ -2,7 +2,7 @@
 
 Français · [English](README.en.md) · [Español](README.es.md)
 
-Nettoie les enregistrements FPV analogiques (DVR) : bruit, moirage, taches de couleur et parasites. Windows 10 et 11, 64 bits.
+**Gratuit et open source.** Nettoie les enregistrements FPV analogiques (DVR) : bruit, moirage, taches de couleur et parasites. Windows 10 et 11, 64 bits.
 
 ![Écran principal](captures/principal_sombre.png)
 

@@ -2,7 +2,7 @@
 
 [Français](README.md) · English · [Español](README.es.md)
 
-Cleans up analog FPV recordings (DVR): noise, moiré, colour blotches and glitches. Windows 10 and 11, 64-bit.
+**Free and open source.** Cleans up analog FPV recordings (DVR): noise, moiré, colour blotches and glitches. Windows 10 and 11, 64-bit.
 
 ![Main screen](captures/principal_sombre.png)
 
